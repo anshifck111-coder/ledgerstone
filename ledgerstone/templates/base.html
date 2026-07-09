@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Ledgerstone Advisors — Outsourced CFO, Bookkeeping & GST Filing for Startups{% endblock %}</title>
+<meta name="description" content="{% block meta_description %}Ledgerstone Advisors gives founders and growing businesses CFO-level financial clarity — bookkeeping, GST filing, MIS reporting, forecasting and outsourced CFO services — without the cost of a full-time hire.{% endblock %}">
+<meta name="keywords" content="outsourced CFO India, GST filing for startups, bookkeeping services for startups India, virtual CFO services India, startup finance advisory India, MIS reporting services">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ledgerstone Advisors">
+<meta property="og:title" content="{% block og_title %}Ledgerstone Advisors — The finance team you need, before you can afford the one you think you need.{% endblock %}">
+<meta property="og:description" content="{% block og_description %}CFO-level financial clarity for startups and SMEs — bookkeeping, GST filing, MIS reporting, forecasting and outsourced CFO services.{% endblock %}">
+<meta property="og:image" content="{{ url_for('static', filename='img/og-cover.svg', _external=True) }}">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Schema.org: ProfessionalService -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Ledgerstone Advisors",
+  "description": "Outsourced finance and accounting partner for startups and SMEs — bookkeeping, GST filing, MIS reporting, forecasting, and outsourced CFO services.",
+  "areaServed": "IN",
+  "priceRange": "\u20b93,000 - \u20b950,000+",
+  "knowsAbout": ["Bookkeeping", "GST Filing", "Financial Reporting", "Financial Modeling", "Outsourced CFO Services", "Payroll Processing"]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="icon" href="data:,">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="{{ url_for('home') }}">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1" y="1" width="26" height="26" rx="3" stroke="currentColor" stroke-width="1.5"/>
+          <line x1="6" y1="9" x2="22" y2="9" stroke="currentColor" stroke-width="1.2"/>
+          <line x1="6" y1="14" x2="22" y2="14" stroke="currentColor" stroke-width="1.2"/>
+          <line x1="6" y1="19" x2="16" y2="19" stroke="currentColor" stroke-width="1.2"/>
+          <line x1="6" y1="21.4" x2="16" y2="21.4" stroke="currentColor" stroke-width="1.2"/>
+        </svg>
+      </span>
+      <span class="brand-name">Ledgerstone<span class="brand-name-accent">Advisors</span></span>
+    </a>
+
+    <nav class="main-nav" id="main-nav">
+      <a href="{{ url_for('services') }}" class="{{ 'is-active' if active_page == 'services' }}">Services</a>
+      <a href="{{ url_for('pricing') }}" class="{{ 'is-active' if active_page == 'pricing' }}">Pricing</a>
+      <a href="{{ url_for('how_we_work') }}" class="{{ 'is-active' if active_page == 'how-we-work' }}">How We Work</a>
+      <a href="{{ url_for('about') }}" class="{{ 'is-active' if active_page == 'about' }}">About</a>
+      <a href="{{ url_for('insights') }}" class="{{ 'is-active' if active_page == 'insights' }}">Insights</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="{{ url_for('contact') }}" class="btn btn-primary btn-sm">Book a free call</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="wrap flash-wrap">
+        {% for category, message in messages %}
+          <div class="flash flash-{{ category }}" role="status">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <span class="brand-name">Ledgerstone<span class="brand-name-accent">Advisors</span></span>
+      <p class="footer-tag">The finance team you need, before you can afford the one you think you need.</p>
+      <div class="footer-trust">
+        <span>CMA-led (Intermediate)</span>
+        <span>Certified GST Practitioner</span>
+        <span>Licensed CA/CMA partner network</span>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="{{ url_for('services') }}">Services</a>
+      <a href="{{ url_for('pricing') }}">Pricing</a>
+      <a href="{{ url_for('how_we_work') }}">How We Work</a>
+      <a href="{{ url_for('about') }}">About</a>
+      <a href="{{ url_for('insights') }}">Insights</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Get in touch</h4>
+      <a href="{{ url_for('contact') }}">Book a free 15-min call</a>
+      <a href="mailto:hello@ledgerstoneadvisors.com">hello@ledgerstoneadvisors.com</a>
+      <a href="https://wa.me/910000000000" target="_blank" rel="noopener">WhatsApp us</a>
+      <a href="https://www.linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>&copy; {{ current_year }} Ledgerstone Advisors. All rights reserved.</span>
+    <span>Statutory sign-off work is delivered via a licensed CA/CMA partner firm.</span>
+  </div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

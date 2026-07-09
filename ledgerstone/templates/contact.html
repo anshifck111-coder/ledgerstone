@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Contact — Ledgerstone Advisors{% endblock %}
+{% block meta_description %}Book a free 15-minute call with Ledgerstone Advisors, or reach out directly via WhatsApp, email, or LinkedIn.{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">Contact</p>
+    <h1>Let's have a conversation.</h1>
+    <p class="page-hero-sub">No pressure, no sales pitch — just a conversation about what you
+      actually need.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap contact-grid">
+    <div class="contact-form-wrap">
+      <h2>Tell us about your business</h2>
+      <form method="POST" action="{{ url_for('contact') }}" class="contact-form">
+        <div class="form-row">
+          <label for="name">Name *</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+        <div class="form-row">
+          <label for="email">Email *</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+        <div class="form-row">
+          <label for="company">Company</label>
+          <input type="text" id="company" name="company">
+        </div>
+        <div class="form-row">
+          <label for="stage">Stage</label>
+          <select id="stage" name="stage">
+            <option value="">Select your stage&hellip;</option>
+            <option value="pre-revenue">Pre-revenue</option>
+            <option value="seed">Seed</option>
+            <option value="series-a-plus">Series A+</option>
+            <option value="established-sme">Established SME</option>
+          </select>
+        </div>
+        <fieldset class="form-row">
+          <legend>Service(s) you're interested in</legend>
+          <div class="checkbox-grid">
+            <label><input type="checkbox" name="interests" value="bookkeeping"> Bookkeeping</label>
+            <label><input type="checkbox" name="interests" value="gst-filing"> GST filing</label>
+            <label><input type="checkbox" name="interests" value="mis-reporting"> MIS reporting</label>
+            <label><input type="checkbox" name="interests" value="budgeting-forecasting"> Budgeting &amp; forecasting</label>
+            <label><input type="checkbox" name="interests" value="financial-modeling"> Financial modeling</label>
+            <label><input type="checkbox" name="interests" value="cfo-lite"> CFO-Lite</label>
+            <label><input type="checkbox" name="interests" value="payroll"> Payroll</label>
+            <label><input type="checkbox" name="interests" value="startup-advisory"> Startup finance advisory</label>
+          </div>
+        </fieldset>
+        <div class="form-row">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4" placeholder="Tell us a bit about where you're stuck, or what prompted you to reach out."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg">Send &amp; book a call</button>
+        <p class="form-microcopy">No pressure, no sales pitch — just a conversation about what you actually need.</p>
+      </form>
+    </div>
+
+    <div class="contact-side">
+      <div class="contact-card">
+        <h3>Book directly</h3>
+        <p>Prefer to pick a slot yourself?</p>
+        <div class="calendly-placeholder">
+          [Calendly embed placeholder — connect your scheduling tool here]
+        </div>
+      </div>
+      <div class="contact-card">
+        <h3>Reach us directly</h3>
+        <a href="https://wa.me/910000000000" target="_blank" rel="noopener" class="contact-direct-link">WhatsApp us &rarr;</a>
+        <a href="mailto:hello@ledgerstoneadvisors.com" class="contact-direct-link">hello@ledgerstoneadvisors.com &rarr;</a>
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener" class="contact-direct-link">Connect on LinkedIn &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

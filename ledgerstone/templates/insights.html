@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Insights — Ledgerstone Advisors{% endblock %}
+{% block meta_description %}GST deadline reminders, startup finance tips, and practical guidance for founders — from Ledgerstone Advisors.{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">Insights</p>
+    <h1>Notes for founders, on finance.</h1>
+    <p class="page-hero-sub">GST deadlines, startup finance tips, and the occasional plain-language
+      explainer. This is scaffolding for future posts — check back soon.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="insights-grid">
+      <article class="insight-card insight-card-placeholder">
+        <span class="insight-category">GST</span>
+        <h3>[Post title: upcoming GST filing deadlines]</h3>
+        <p>[Short excerpt placeholder — a practical reminder of quarterly/monthly GST deadlines
+          relevant to SMEs and e-commerce sellers.]</p>
+      </article>
+      <article class="insight-card insight-card-placeholder">
+        <span class="insight-category">Startup Finance</span>
+        <h3>[Post title: what to track before you raise a seed round]</h3>
+        <p>[Short excerpt placeholder — the handful of numbers investors actually ask for,
+          and how to have them ready.]</p>
+      </article>
+      <article class="insight-card insight-card-placeholder">
+        <span class="insight-category">Bookkeeping</span>
+        <h3>[Post title: the real cost of messy books]</h3>
+        <p>[Short excerpt placeholder — why clean books matter long before you think you
+          need them.]</p>
+      </article>
+    </div>
+    <p class="pricing-footnote">More posts coming soon. Have a topic you'd like covered?
+      <a href="{{ url_for('contact') }}">Let us know &rarr;</a></p>
+  </div>
+</section>
+
+{% endblock %}

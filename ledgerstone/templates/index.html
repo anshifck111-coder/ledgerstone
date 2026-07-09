@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="hero">
+  <div class="ledger-rules" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <p class="eyebrow">Outsourced Finance &amp; Accounting Partner</p>
+    <h1 class="hero-title">Financial clarity,<br>without the full-time cost.</h1>
+    <p class="hero-sub">
+      Bookkeeping, GST filing, and CFO-level reporting — built for founders who need
+      real financial infrastructure now, not the overhead of a full finance department.
+    </p>
+    <div class="hero-cta">
+      <a href="{{ url_for('contact') }}" class="btn btn-primary">Book a free 15-min call</a>
+      <a href="{{ url_for('services') }}" class="btn btn-ghost">See our services</a>
+    </div>
+  </div>
+</section>
+
+<section class="trust-bar">
+  <div class="wrap trust-bar-inner">
+    {% for marker in trust_markers %}
+      <span class="trust-item">{{ marker }}</span>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section stage-selector">
+  <div class="wrap">
+    <p class="eyebrow">Which stage are you at?</p>
+    <h2 class="section-title">Every stage needs a different finance setup.</h2>
+    <div class="stage-grid">
+      <div class="stage-card">
+        <span class="stage-num">Pre-seed / Seed</span>
+        <p>You need books clean and GST filed — not a CFO yet.</p>
+        <a href="{{ url_for('services') }}#bookkeeping">Start with the basics &rarr;</a>
+      </div>
+      <div class="stage-card">
+        <span class="stage-num">Series A / B</span>
+        <p>You need MIS, budgeting, forecasting, and investor-ready reporting.</p>
+        <a href="{{ url_for('services') }}#mis-reporting">See reporting services &rarr;</a>
+      </div>
+      <div class="stage-card">
+        <span class="stage-num">Growth-stage SME / D2C</span>
+        <p>You need dashboards, payroll, and financial modeling that scales with you.</p>
+        <a href="{{ url_for('services') }}#financial-modeling">See growth services &rarr;</a>
+      </div>
+      <div class="stage-card">
+        <span class="stage-num">NRI-owned business</span>
+        <p>You need a trustworthy, hands-off local finance partner you can rely on remotely.</p>
+        <a href="{{ url_for('contact') }}">Talk to us &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="services">
+  <div class="wrap">
+    <p class="eyebrow">What we do</p>
+    <h2 class="section-title">Eight services. One finance partner.</h2>
+    <div class="service-grid service-grid-compact">
+      {% for s in services %}
+      <div class="service-card {{ 'service-card-featured' if s.featured }}">
+        {% if s.tag %}<span class="service-tag">{{ s.tag }}</span>{% endif %}
+        <span class="service-number">{{ s.number }}</span>
+        <h3>{{ s.name }}</h3>
+        <p>{{ s.description }}</p>
+        <a href="{{ url_for('services') }}#{{ s.slug }}" class="service-link">Learn more &rarr;</a>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="center-cta">
+      <a href="{{ url_for('services') }}" class="btn btn-secondary">View all services &amp; pricing</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <p class="eyebrow">Why Ledgerstone</p>
+    <h2 class="section-title">Built to be your finance department, not just your vendor.</h2>
+    <div class="why-grid">
+      <div class="why-card">
+        <h3>AI-assisted, human-reviewed</h3>
+        <p>Modern, AI-assisted workflows mean faster turnaround and fewer errors — every output is
+          still reviewed by a person before it reaches you.</p>
+      </div>
+      <div class="why-card">
+        <h3>Right-sized pricing</h3>
+        <p>Pay for what your stage actually needs. No CFO retainer sold to a pre-seed founder,
+          no bookkeeping-only plan sold to a Series B company.</p>
+      </div>
+      <div class="why-card">
+        <h3>Direct GST filing</h3>
+        <p>GST Practitioner-certified, so returns are filed directly — no third-party delay
+          between your books and the filing.</p>
+      </div>
+      <div class="why-card">
+        <h3>A full compliance bench</h3>
+        <p>Statutory sign-off work is routed to a licensed CA/CMA partner firm — so you get full
+          statutory coverage under one relationship, not a single point of failure.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-dark">
+  <div class="wrap">
+    <p class="eyebrow eyebrow-light">What clients say</p>
+    <div class="testimonial-carousel" id="testimonialCarousel">
+      {% for t in testimonials %}
+      <blockquote class="testimonial {{ 'is-active' if loop.first }}" data-index="{{ loop.index0 }}">
+        <p class="testimonial-flag">Testimonial placeholder</p>
+        <p class="testimonial-quote">&ldquo;{{ t.quote }}&rdquo;</p>
+        <footer>{{ t.name }} &middot; {{ t.role }}</footer>
+      </blockquote>
+      {% endfor %}
+    </div>
+    <div class="carousel-dots" id="carouselDots">
+      {% for t in testimonials %}
+        <button class="dot {{ 'is-active' if loop.first }}" data-index="{{ loop.index0 }}" aria-label="Show testimonial {{ loop.index }}"></button>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="closing-cta">
+  <div class="wrap closing-cta-inner">
+    <h2>Not sure where to start?</h2>
+    <p>Let's figure out what your business actually needs — no pressure, no sales pitch.</p>
+    <a href="{{ url_for('contact') }}" class="btn btn-primary btn-lg">Book a free 15-min call</a>
+  </div>
+</section>
+
+{% endblock %}

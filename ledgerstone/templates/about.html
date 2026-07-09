@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}About — Ledgerstone Advisors{% endblock %}
+{% block meta_description %}The story behind Ledgerstone Advisors, the team, and the values that shape how we work with founders and SMEs.{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">About</p>
+    <h1>Why Ledgerstone Advisors exists.</h1>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap about-founder">
+    <div class="about-founder-text">
+      <p class="eyebrow">Founder story</p>
+      <p class="placeholder-copy">
+        [Add founder bio here: background, why you started Ledgerstone Advisors, and what
+        problem you saw founders facing. A short, specific story — where you were working
+        before, the moment you noticed founders drowning in spreadsheets or missing GST
+        deadlines, and why "right-sized" finance support felt like the gap worth filling.]
+      </p>
+    </div>
+    <div class="about-founder-card">
+      <div class="founder-avatar" aria-hidden="true"></div>
+      <p class="founder-name">[Founder Name]</p>
+      <p class="founder-role">Founder, CMA (Intermediate)</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="wrap">
+    <p class="eyebrow">Team</p>
+    <h2 class="section-title">The people behind the numbers.</h2>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="founder-avatar" aria-hidden="true"></div>
+        <p class="founder-name">[Delivery Partner Name]</p>
+        <p class="founder-role">[Bookkeeping &amp; GST]</p>
+      </div>
+      <div class="team-card">
+        <div class="founder-avatar" aria-hidden="true"></div>
+        <p class="founder-name">[Delivery Partner Name]</p>
+        <p class="founder-role">[MIS &amp; Reporting]</p>
+      </div>
+      <div class="team-card">
+        <div class="founder-avatar" aria-hidden="true"></div>
+        <p class="founder-name">[Delivery Partner Name]</p>
+        <p class="founder-role">[Payroll &amp; Compliance]</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <p class="eyebrow">Values</p>
+    <h2 class="section-title">What guides how we work.</h2>
+    <div class="why-grid">
+      {% for v in values %}
+      <div class="why-card">
+        <h3>{{ v.title }}</h3>
+        <p>{{ v.description }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="closing-cta">
+  <div class="wrap closing-cta-inner">
+    <h2>Want to talk to the team?</h2>
+    <p>No pressure, no sales pitch — just a conversation about what you actually need.</p>
+    <a href="{{ url_for('contact') }}" class="btn btn-primary btn-lg">Book a free 15-min call</a>
+  </div>
+</section>
+
+{% endblock %}

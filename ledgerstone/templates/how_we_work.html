@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}How We Work — Ledgerstone Advisors{% endblock %}
+{% block meta_description %}Our process, from discovery call to ongoing delivery, plus how statutory compliance and licensing works at Ledgerstone Advisors.{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">How We Work</p>
+    <h1>A predictable process. No surprises.</h1>
+    <p class="page-hero-sub">From the first call to ongoing delivery, here's exactly what to expect.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="process-list">
+      {% for step in steps %}
+      <div class="process-item">
+        <div class="process-number">{{ step.step }}</div>
+        <div class="process-body">
+          <div class="process-heading">
+            <h3>{{ step.title }}</h3>
+            <span class="process-duration">{{ step.duration }}</span>
+          </div>
+          <p>{{ step.description }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt compliance-section">
+  <div class="wrap">
+    <p class="eyebrow">Compliance &amp; Licensing</p>
+    <h2 class="section-title">One relationship. Full statutory coverage.</h2>
+    <div class="compliance-grid">
+      <div class="compliance-card">
+        <h3>Led by a CMA (Intermediate)</h3>
+        <p>Ledgerstone Advisors is led by a CMA (Cost &amp; Management Accountant) at the
+          Intermediate level, with hands-on startup and SME finance experience.</p>
+      </div>
+      <div class="compliance-card">
+        <h3>Direct GST filing</h3>
+        <p>GST (Goods &amp; Services Tax) return filing and representation are handled directly,
+          since Ledgerstone is GST Practitioner-eligible — most bookkeeping providers can't
+          say the same.</p>
+      </div>
+      <div class="compliance-card">
+        <h3>A licensed partner for statutory sign-off</h3>
+        <p>For statutory audits and other sign-off work that legally requires a licensed
+          Chartered Accountant or Cost &amp; Management Accountant, we work through a formal
+          arrangement with a licensed CA/CMA partner firm — so you get full statutory coverage
+          under one relationship, backed by a compliance bench rather than a single point
+          of failure.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="closing-cta">
+  <div class="wrap closing-cta-inner">
+    <h2>Ready to see how it works for you?</h2>
+    <p>The first call is free, and there's no obligation after it.</p>
+    <a href="{{ url_for('contact') }}" class="btn btn-primary btn-lg">Book a free 15-min call</a>
+  </div>
+</section>
+
+{% endblock %}

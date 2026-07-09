@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Services — Ledgerstone Advisors{% endblock %}
+{% block meta_description %}Bookkeeping, GST filing, MIS reporting, forecasting, financial modeling, outsourced CFO-lite services, payroll, and startup finance advisory — priced by stage.{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">Services</p>
+    <h1>Eight services, scoped to your stage.</h1>
+    <p class="page-hero-sub">Every engagement starts with a call, not a contract. Pricing below is a
+      starting point — final scope depends on your books, your volume, and your goals.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="service-list">
+      {% for s in services %}
+      <article class="service-row {{ 'service-row-featured' if s.featured }}" id="{{ s.slug }}">
+        <div class="service-row-number">
+          <span>{{ s.number }}</span>
+        </div>
+        <div class="service-row-body">
+          <div class="service-row-heading">
+            <h2>{{ s.name }}</h2>
+            {% if s.tag %}<span class="service-tag">{{ s.tag }}</span>{% endif %}
+          </div>
+          <p class="service-row-tagline">{{ s.tagline }}</p>
+          <p class="service-row-desc">{{ s.description }}</p>
+          <p class="service-row-who"><strong>Best for:</strong> {{ s.who }}</p>
+          <ul class="service-includes">
+            {% for item in s.includes %}<li>{{ item }}</li>{% endfor %}
+          </ul>
+        </div>
+        <div class="service-row-price">
+          <span class="price-figure">{{ s.price }}</span>
+          {% if s.price_note %}<span class="price-note">{{ s.price_note }}</span>{% endif %}
+          <a href="{{ url_for('contact') }}" class="btn btn-secondary btn-sm">Ask about this</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="closing-cta">
+  <div class="wrap closing-cta-inner">
+    <h2>Not sure which service fits?</h2>
+    <p>Most founders aren't. That's what the free call is for.</p>
+    <a href="{{ url_for('contact') }}" class="btn btn-primary btn-lg">Book a free 15-min call</a>
+  </div>
+</section>
+
+{% endblock %}

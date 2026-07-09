@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Pricing — Ledgerstone Advisors{% endblock %}
+{% block meta_description %}Transparent, stage-based pricing for outsourced finance services in India — Starter, Growth, and CFO Partner packages.{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">Pricing</p>
+    <h1>Three packages. No surprises.</h1>
+    <p class="page-hero-sub">Bundled from the same eight services, so you get exactly the level of
+      support your stage calls for — not a menu you have to assemble yourself.</p>
+    <p class="intro-note">Introductory pricing available for early clients — ask us about current rates.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="pricing-grid">
+      {% for tier in tiers %}
+      <div class="pricing-card {{ 'pricing-card-featured' if tier.featured }}">
+        {% if tier.featured %}<span class="service-tag">Most popular</span>{% endif %}
+        <h3>{{ tier.name }}</h3>
+        <p class="pricing-for">{{ tier.for }}</p>
+        <p class="pricing-figure">{{ tier.price }}</p>
+        <div class="ledger-total-rule" aria-hidden="true"></div>
+        <ul class="pricing-includes">
+          {% for item in tier.includes %}<li>{{ item }}</li>{% endfor %}
+        </ul>
+        <a href="{{ url_for('contact') }}" class="btn {{ 'btn-primary' if tier.featured else 'btn-secondary' }}">{{ tier.cta }}</a>
+      </div>
+      {% endfor %}
+    </div>
+    <p class="pricing-footnote">Prefer to pick services individually instead of a bundle?
+      <a href="{{ url_for('services') }}">See all eight services &amp; their standalone pricing &rarr;</a></p>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="wrap">
+    <p class="eyebrow">Questions</p>
+    <h2 class="section-title">Frequently asked</h2>
+    <div class="faq-list">
+      {% for f in faqs %}
+      <details class="faq-item">
+        <summary>{{ f.q }}</summary>
+        <p>{{ f.a }}</p>
+      </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="closing-cta">
+  <div class="wrap closing-cta-inner">
+    <h2>Let's scope it properly.</h2>
+    <p>A 15-minute call tells us more than any pricing page can.</p>
+    <a href="{{ url_for('contact') }}" class="btn btn-primary btn-lg">Book a free 15-min call</a>
+  </div>
+</section>
+
+{% endblock %}
